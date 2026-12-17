@@ -16,7 +16,7 @@ const POSTER =
 
 const {
   title = 'ABQ.Construction | Premium Domain for Sale | DesertRich',
-  description = 'Buy ABQ.Construction - Premium .construction domain for Albuquerque builders. Short, memorable, exact-match category domain. $100,000. Escrow protected. Instant transfer.',
+  description = 'ABQ.Construction — exact-match .construction domain for Albuquerque builders. Serious offers considered. Domain-only sale with escrow chosen by buyer and seller.',
   ogImage = POSTER,
   canonical: canonicalProp,
   structuredData,
@@ -31,7 +31,6 @@ const canonical =
   canonicalProp ?? new URL(Astro.url.pathname, preferredOrigin).href;
 
 const siteName = 'DesertRich Domains';
-const domainPrice = 100000;
 const domainName = 'ABQ.Construction';
 const domainTld = '.construction';
 ---
@@ -95,74 +94,6 @@ const domainTld = '.construction';
     {structuredData && (
       <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     )}
-
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": domainName,
-      "description": "Premium exact-match .construction domain for Albuquerque metro area. Ideal for general contractors, developers, and construction technology brands targeting New Mexico.",
-      "image": [ogImage],
-      "brand": {
-        "@type": "Brand",
-        "name": "DesertRich Domains"
-      },
-      "sku": "ABQ-CONSTRUCTION-001",
-      "category": "Premium Domain Names",
-      "offers": {
-        "@type": "Offer",
-        "name": domainName,
-        "description": "One-time purchase includes domain transfer to your registrar, escrow protection, and transfer assistance.",
-        "url": canonical,
-        "priceCurrency": "USD",
-        "price": domainPrice,
-        "availability": "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition",
-        "seller": {
-          "@type": "Organization",
-          "name": "DesertRich Domains",
-          "url": "https://desertrich.com"
-        },
-        "validFrom": "2026-01-01T00:00:00-07:00",
-        "priceValidUntil": "2026-12-31",
-        "hasMerchantReturnPolicy": {
-          "@type": "MerchantReturnPolicy",
-          "applicableCountry": "US",
-          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
-        },
-        "shippingDetails": {
-          "@type": "OfferShippingDetails",
-          "shippingRate": {
-            "@type": "MonetaryAmount",
-            "value": 0,
-            "currency": "USD"
-          },
-          "shippingDestination": {
-            "@type": "DefinedRegion",
-            "addressCountry": "US"
-          },
-          "deliveryTime": {
-            "@type": "ShippingDeliveryTime",
-            "handlingTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 0,
-              "maxValue": 1,
-              "unitCode": "DAY"
-            },
-            "transitTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 0,
-              "maxValue": 0,
-              "unitCode": "DAY"
-            }
-          }
-        }
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "1"
-      }
-    })} />
   </head>
   <body class="min-h-screen flex flex-col">
     <slot />
